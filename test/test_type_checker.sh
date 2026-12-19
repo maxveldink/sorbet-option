@@ -47,14 +47,30 @@ normalize() {
   '
 }
 
+set -euo pipefail
+fail=0
+temporary_directory=$(mktemp -d)
+trap 'rm -rf "$temporary_directory"' EXIT
+
 for file in test/test_data/*.rb; do
   filename=$(basename "$file" .rb)
-  diff <(bundle exec srb tc --no-error-count --file "$file" 2>&1 | normalize) <(normalize < "test/test_data/$filename.out")
-  if [[ $? -ne 0 ]]; then
+  expected="test/test_data/$filename.out"
+  if [[ ! -r "$expected" ]]; then
+    printf 'Missing or unreadable snapshot: %s\n' "$expected" >&2
+    exit 1
+  fi
+
+  raw_output="$temporary_directory/$filename.raw"
+  actual_output="$temporary_directory/$filename.actual"
+  expected_output="$temporary_directory/$filename.expected"
+  if ! bundle exec srb tc --no-error-count --file "$file" >"$raw_output" 2>&1; then
+    :
+  fi
+  normalize < "$raw_output" > "$actual_output"
+  normalize < "$expected" > "$expected_output"
+  if ! diff -u "$actual_output" "$expected_output"; then
     fail=1
   fi
 done
 
-if [[ $fail == 1 ]]; then
-  exit 1
-fi
+exit "$fail"

@@ -28,7 +28,7 @@ If bundler is not being used to manage dependencies, install the gem by executin
 
 ## Development
 
-Run the quality checks with:
+After checking out the repository, run `mise x -- bin/setup` to install dependencies. Run the quality checks with:
 
 ```sh
 mise x -- bundle exec rake standard   # Lint / formatting (StandardRB)
@@ -38,9 +38,7 @@ mise x -- bundle exec rake compiler   # Type checker failure/success tests
 mise x -- bin/tapioca gem --verify    # Verify generated RBIs
 ```
 
-To install this gem onto your local machine, run `bundle exec rake install`.
-
-To install this gem onto your local machine, run `bundle exec rake install`.
+To install this gem onto your local machine, run `mise x -- bundle exec rake install`.
 
 ## Contributing
 
