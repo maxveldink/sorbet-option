@@ -9,7 +9,7 @@ group :development do
   gem "rake"
   gem "standard"
   gem "standard-sorbet"
-  gem "sorbet"
+  gem "sorbet", "~> 0.6"
   gem "spoom"
   gem "tapioca", require: false
 end

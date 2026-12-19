@@ -52,7 +52,7 @@ module Typed
         .returns(Typed::Some[T.type_parameter(:T)])
     end
     def self.new(payload)
-      super(payload)
+      super
     end
 
     sig { params(payload: Payload).void }
