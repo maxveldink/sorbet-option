@@ -13,6 +13,8 @@ If bundler is not being used to manage dependencies, install the gem by executin
 
     $ gem install sorbet-option
 
+> **Unreleased:** the published `0.1.0` has only `Some`, `None`, `some?`, `none?`, `payload` and `payload_or`. The chaining methods, shorthands, equality, freezing and Minitest assertions below are unreleased; to try them, point your Gemfile at this repository, for example `gem "sorbet-option", github: "maxveldink/sorbet-option"`.
+
 ## Usage
 
 ### Getting Started
@@ -152,7 +154,7 @@ The payload assertions are named `assert_some_payload` and `refute_some_payload`
 
 ## Why use Options?
 
-Ruby methods usually signal "nothing to give" with `nil`. That is easy to forget: a `nil` slips through until some later call fails with `NoMethodError`, far from where the value went missing. A signature like `T.nilable(String)` helps, but it only protects the one call site, and `nil` can't carry any behavior of its own.
+Ruby methods usually signal "nothing to give" with `nil`. That is easy to forget: a `nil` slips through until some later call fails with `NoMethodError`, far from where the value went missing. A signature like `T.nilable(String)` helps: Sorbet can reject an unsafe dereference at every typed caller. But `nil` carries no behavior of its own, so each caller has to write its own `nil` check or chain by hand.
 
 ```ruby
 sig { params(user_id: Integer).returns(T.nilable(User)) }

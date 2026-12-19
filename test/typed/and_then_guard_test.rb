@@ -36,4 +36,25 @@ class AndThenGuardTest < Minitest::Test
       assert_equal("guard works\n", stdout)
     end
   end
+
+  # Signature checking is opt-in: on_none without a block works by default and breaks a checked signature.
+  def test_signatures_are_checked_only_after_opting_in
+    ["disabled", "enabled"].each do |mode|
+      script = <<~RUBY
+        require "sorbet-option"
+        T::Configuration.enable_checking_for_sigs_marked_checked_tests if ARGV.fetch(0) == "enabled"
+        some = Typed::Some.new(1)
+        begin
+          result = T.unsafe(some).on_none
+          puts(result.equal?(some) ? "returned receiver" : "wrong value")
+        rescue TypeError
+          puts "TypeError"
+        end
+      RUBY
+      stdout, stderr, status = Open3.capture3(RbConfig.ruby, "-Ilib", "-e", script, mode)
+
+      assert(status.success?, "#{mode}: #{stderr}")
+      assert_equal((mode == "enabled") ? "TypeError\n" : "returned receiver\n", stdout)
+    end
+  end
 end

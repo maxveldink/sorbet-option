@@ -11,25 +11,21 @@ module Minitest
   module Assertions
     extend T::Sig
 
-    # Fails unless Option is a Some
     sig { params(option: T.anything, msg: T.anything).returns(T::Boolean).checked(:tests) }
     def assert_some(option, msg = nil)
       assert_kind_of(Typed::Some, option, msg)
     end
 
-    # Fails unless Option is a None
     sig { params(option: T.anything, msg: T.anything).returns(T::Boolean).checked(:tests) }
     def assert_none(option, msg = nil)
       assert_kind_of(Typed::None, option, msg)
     end
 
-    # Fails if Option is a Some
     sig { params(option: T.anything, msg: T.anything).returns(T::Boolean).checked(:tests) }
     def refute_some(option, msg = nil)
       refute_kind_of(Typed::Some, option, msg)
     end
 
-    # Fails if Option is a None
     sig { params(option: T.anything, msg: T.anything).returns(T::Boolean).checked(:tests) }
     def refute_none(option, msg = nil)
       refute_kind_of(Typed::None, option, msg)

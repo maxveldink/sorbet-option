@@ -19,9 +19,14 @@ class TestAndThen
     find_count(true).and_then { |count| to_ratio(T.assert_type!(count, Integer)) }
   end
 
-  sig { returns(Typed::Option[Integer]) }
+  sig { returns(Typed::Option[String]) }
   def test_map
-    find_count(true).map { |count| T.assert_type!(count, Integer) + 1 }
+    find_count(true).map { |count| T.assert_type!(count, Integer).to_s }
+  end
+
+  sig { returns(Typed::Option[Integer]) }
+  def test_map_rejects_a_result_tied_to_the_input_type
+    find_count(true).map { |count| count.to_s }
   end
 
   sig { returns(Typed::Option[Integer]) }
