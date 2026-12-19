@@ -20,15 +20,29 @@ If bundler is not being used to manage dependencies, install the gem by executin
 
 ## Why use Options?
 
+## Requirements
+
+- Development Ruby `4.0.10`, managed with `mise` (`mise.toml` and `.ruby-version`)
+- Consumer gem minimum is Ruby `>= 4.0` (`sorbet-option.gemspec`; `.standard.yml` targets Ruby `4.0`)
+- Run commands via `mise x -- bundle exec <cmd>`
+
 ## Development
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake` to run Rubocop and the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+After checking out the repository, run `mise x -- bin/setup` to install dependencies. Run the quality checks with:
 
-To install this gem onto your local machine, run `bundle exec rake install`.
+```sh
+mise x -- bundle exec rake standard   # Lint / formatting (StandardRB)
+mise x -- bundle exec rake sorbet     # Sorbet type checking (srb tc)
+mise x -- bundle exec rake test       # Minitest suite
+mise x -- bundle exec rake compiler   # Type checker failure/success tests
+mise x -- bin/tapioca gem --verify    # Verify generated RBIs
+```
+
+To install this gem onto your local machine, run `mise x -- bundle exec rake install`.
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/maxveldink/sorbet-option. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/maxveldink/sorbet-option/blob/master/CODE_OF_CONDUCT.md).
+Bug reports and pull requests are welcome on GitHub at https://github.com/maxveldink/sorbet-option. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/maxveldink/sorbet-option/blob/main/CODE_OF_CONDUCT.md).
 
 ## License
 
@@ -36,7 +50,7 @@ The gem is available as open source under the terms of the [MIT License](https:/
 
 ## Code of Conduct
 
-Everyone interacting in this project's codebase, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/maxveldink/sorbet-option/blob/master/CODE_OF_CONDUCT.md).
+Everyone interacting in this project's codebase, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/maxveldink/sorbet-option/blob/main/CODE_OF_CONDUCT.md).
 
 ## Sponsorships
 
