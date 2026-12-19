@@ -111,6 +111,7 @@ jobs:
             lib/sorbet-option.rb
             lib/typed/option.rb
             lib/typed/no_payload_on_none_error.rb
+            lib/minitest/option_assertions.rb
           ].each do |path|
             abort "Missing packaged file: #{path}" unless contents.include?(path)
           end
@@ -161,7 +162,7 @@ jobs:
               abort "Expected sorbet-runtime #{expected_runtime}, got #{active_runtime}"
             end
             gem_home = File.realpath(ENV.fetch("GEM_HOME"))
-            %w[/lib/sorbet-option.rb /lib/typed/option.rb /lib/typed/no_payload_on_none_error.rb].each do |suffix|
+            %w[/lib/sorbet-option.rb /lib/typed/option.rb /lib/typed/no_payload_on_none_error.rb /lib/minitest/option_assertions.rb].each do |suffix|
               hit = $LOADED_FEATURES.find { |f| f.end_with?(suffix) }
               abort "Feature #{suffix} did not load from GEM_HOME: #{hit.inspect}" unless hit && hit.start_with?(gem_home)
             end

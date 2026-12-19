@@ -1,0 +1,11 @@
+test/test_data/and_then.rb:34: Expected `Typed::Option[T.type_parameter(:U)]` but found `String` for block result type https://srb.help/7005
+    34 |    find_count(true).and_then { |count| count.to_s }
+                                                ^^^^^^^^^^
+  Expected `Typed::Option[T.type_parameter(:U)]` for block result type:
+    ./lib/typed/option.rb:45:
+    45 |        .params(_block: T.proc.params(arg0: Payload).returns(Option[T.type_parameter(:U)]))
+                        ^^^^^^
+  Got `String` originating from:
+    test/test_data/and_then.rb:34:
+    34 |    find_count(true).and_then { |count| count.to_s }
+                                                ^^^^^^^^^^
