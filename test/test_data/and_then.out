@@ -1,0 +1,25 @@
+test/test_data/and_then.rb:29: Expected `Typed::Option[Integer]` but found `Typed::Option[String]` for method result type https://srb.help/7005
+    29 |    find_count(true).map { |count| count.to_s }
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Expected `Typed::Option[Integer]` for result type of method `test_map_rejects_a_result_tied_to_the_input_type`:
+    test/test_data/and_then.rb:28:
+    28 |  def test_map_rejects_a_result_tied_to_the_input_type
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Got `Typed::Option[String]` originating from:
+    test/test_data/and_then.rb:29:
+    29 |    find_count(true).map { |count| count.to_s }
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Detailed explanation:
+    `String` is not a subtype of `Integer` for covariant type member `Typed::Option::Payload`
+
+test/test_data/and_then.rb:39: Expected `Typed::Option[T.type_parameter(:U)]` but found `String` for block result type https://srb.help/7005
+    39 |    find_count(true).and_then { |count| count.to_s }
+                                                ^^^^^^^^^^
+  Expected `Typed::Option[T.type_parameter(:U)]` for block result type:
+    ./lib/typed/option.rb:45:
+    45 |        .params(_block: T.proc.params(arg0: Payload).returns(Option[T.type_parameter(:U)]))
+                        ^^^^^^
+  Got `String` originating from:
+    test/test_data/and_then.rb:39:
+    39 |    find_count(true).and_then { |count| count.to_s }
+                                                ^^^^^^^^^^

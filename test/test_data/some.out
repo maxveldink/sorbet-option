@@ -2,8 +2,8 @@ test/test_data/some.rb:26: Expected `Integer` but found `String("success")` for 
     26 |    Typed::Some[Integer].new("success")
                                      ^^^^^^^^^
   Expected `Integer` for argument `payload` of method `Typed::Some#initialize`:
-    ./lib/typed/option.rb:58:
-    58 |    sig { params(payload: Payload).void }
+    ./lib/typed/option.rb:86:
+    86 |    sig { params(payload: Payload).void.checked(:tests) }
                          ^^^^^^^
   Got `String("success")` originating from:
     test/test_data/some.rb:26:
@@ -21,6 +21,6 @@ test/test_data/some.rb:33: Method `upcase` does not exist on `Integer` component
     test/test_data/some.rb:33: Replace with `phase`
     33 |    some.payload_or(1).upcase
                                ^^^^^^
-    https://github.com/sorbet/sorbet/tree/19c765c0bbcf09e0e545a50535c6ec0c94690b76/rbi/core/integer.rbi#L921: Defined here
-     921 |  def phase(); end
+    https://github.com/sorbet/sorbet/tree/e478a8095e8d2088a5ec204e4c1c197b56233e73/rbi/core/integer.rbi#L991: Defined here
+     991 |  def phase(); end
             ^^^^^^^^^^^
