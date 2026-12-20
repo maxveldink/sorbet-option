@@ -279,7 +279,10 @@ module Typed
     end
 
     # Compares None values using Ruby key equality.
-    alias_method :eql?, :==
+    sig { params(other: T.anything).returns(T::Boolean).checked(:tests) }
+    def eql?(other)
+      None === other
+    end
 
     # Returns the hash shared by None values.
     sig { returns(Integer).checked(:tests) }
