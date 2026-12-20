@@ -1,0 +1,32 @@
+test/test_data/variance.rb:29: Method `upcase` does not exist on `T.anything` https://srb.help/7003
+    29 |      value.payload.upcase
+                            ^^^^^^
+  Got `T.anything` originating from:
+    test/test_data/variance.rb:29:
+    29 |      value.payload.upcase
+              ^^^^^^^^^^^^^
+
+test/test_data/variance.rb:35: Expected `Typed::Some[Integer]` but found `Typed::Some[Numeric]` for method result type https://srb.help/7005
+    35 |    value
+            ^^^^^
+  Expected `Typed::Some[Integer]` for result type of method `narrow`:
+    test/test_data/variance.rb:34:
+    34 |  def narrow(value)
+          ^^^^^^^^^^^^^^^^^
+  Got `Typed::Some[Numeric]` originating from:
+    test/test_data/variance.rb:34:
+    34 |  def narrow(value)
+                     ^^^^^
+  Detailed explanation:
+    `Numeric` is not a subtype of `Integer` for covariant type member `Typed::Some::Payload`
+
+test/test_data/variance.rb:42: Control flow could reach `T.absurd` because the type `Typed::None` wasn't handled https://srb.help/7026
+    42 |    else T.absurd(value)
+                 ^^^^^^^^^^^^^^^
+  Got `Typed::None` originating from:
+    test/test_data/variance.rb:39:
+    39 |  def incomplete(value)
+                         ^^^^^
+    test/test_data/variance.rb:41:
+    41 |    when Typed::Some then puts value.payload
+                 ^^^^^^^^^^^

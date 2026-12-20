@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **BREAKING:** `Typed::Some` is covariant. An unknown Some payload is `T.anything` and must be narrowed before type-specific calls.
+- Document the public API for Sorbet hover and expand the narrowing guide.
 - **BREAKING:** `Typed::Some` is `==` to another `Typed::Some` with an `==` payload and `eql?` with an `eql?` payload, `hash` follows the payload, and every `Typed::None` equals every other `Typed::None`. Options that were previously distinct now collapse in `uniq`, `Hash` keys and `Set`s.
 - **BREAKING:** `Typed::Some` and `Typed::None` are frozen when created, so mutating an instance raises `FrozenError`.
 - **BREAKING:** Every method signature is `.checked(:tests)`, so signatures are verified at runtime only when `T::Configuration.enable_checking_for_sigs_marked_checked_tests` is set, for example in a test helper.

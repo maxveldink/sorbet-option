@@ -68,6 +68,20 @@ if option.is_a?(Typed::Some)
 end
 ```
 
+`some?` and `none?` report the variant, but neither narrows the type for Sorbet. Use `is_a?` when you need the payload: a known `Typed::Option[String]` keeps its `String` payload after narrowing.
+
+If the value itself is unknown, narrowing it to `Typed::Some` cannot tell Sorbet what it contains. Its payload is `T.anything`, so check the payload before calling type-specific methods:
+
+```ruby
+sig { params(value: Object).void }
+def print_if_string(value)
+  if value.is_a?(Typed::Some)
+    payload = value.payload
+    puts payload.upcase if String === payload
+  end
+end
+```
+
 For exhaustive handling, use `case` and `T.absurd`:
 
 ```ruby
