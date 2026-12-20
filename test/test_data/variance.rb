@@ -15,17 +15,9 @@ class VarianceGuarantees
     Typed.None
   end
 
-  sig { params(value: Typed::Option[String]).void }
-  def known(value)
-    if value.is_a?(Typed::Some)
-      T.assert_type!(value.payload, String)
-    end
-  end
-
   sig { params(value: Object).void }
   def unknown(value)
     if value.is_a?(Typed::Some)
-      T.assert_type!(value.payload, T.anything)
       value.payload.upcase
     end
   end

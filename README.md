@@ -13,7 +13,7 @@ If bundler is not being used to manage dependencies, install the gem by executin
 
     $ gem install sorbet-option
 
-> **Unreleased:** the published `0.1.0` has only `Some`, `None`, `some?`, `none?`, `payload` and `payload_or`. The chaining methods, shorthands, equality, freezing and Minitest assertions below are unreleased; to try them, point your Gemfile at this repository, for example `gem "sorbet-option", github: "maxveldink/sorbet-option"`.
+> **Unreleased:** the published `0.1.0` has only `Some`, `None`, `some?`, `none?`, `payload` and `payload_or`. The chaining methods, shorthands, equality, freezing, Minitest assertions and `T.anything` narrowing for unknown payloads below are unreleased; to try them, point your Gemfile at this repository, for example `gem "sorbet-option", github: "maxveldink/sorbet-option"`.
 
 ## Usage
 
@@ -150,7 +150,7 @@ We ship with a few Minitest assertions that can be used to easily verify Options
 
 require "minitest/option_assertions"
 # Add the same require to `sorbet/tapioca/require.rb`, then regenerate the
-# sorbet-option RBI with `bin/tapioca gem sorbet-option` (or regenerate all gem RBIs).
+# gem RBIs with `bin/tapioca gem --all`.
 
 # *_test.rb
 
