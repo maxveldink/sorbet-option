@@ -13,7 +13,7 @@ If bundler is not being used to manage dependencies, install the gem by executin
 
     $ gem install sorbet-option
 
-> **Unreleased:** the published `0.1.0` has only `Some`, `None`, `some?`, `none?`, `payload` and `payload_or`. The chaining methods, shorthands, equality, freezing and Minitest assertions below are unreleased; to try them, point your Gemfile at this repository, for example `gem "sorbet-option", github: "maxveldink/sorbet-option"`.
+> **Unreleased:** the published `0.1.0` has only `Some`, `None`, `some?`, `none?`, `payload` and `payload_or`. The chaining methods, shorthands, equality, freezing, Minitest assertions and `T.anything` narrowing for unknown payloads below are unreleased; to try them, point your Gemfile at this repository, for example `gem "sorbet-option", github: "maxveldink/sorbet-option"`.
 
 ## Usage
 
@@ -65,6 +65,20 @@ option.payload_or("fallback") # => the payload for a Some, the given value for a
 # `some?` reports the variant but does not narrow it for Sorbet.
 if option.is_a?(Typed::Some)
   T.assert_type!(option.payload, String)
+end
+```
+
+`some?` and `none?` report the variant, but neither narrows the type for Sorbet. Use `is_a?` when you need the payload: a known `Typed::Option[String]` keeps its `String` payload after narrowing.
+
+If the value itself is unknown, narrowing it to `Typed::Some` cannot tell Sorbet what it contains. Its payload is `T.anything`, so check the payload before calling type-specific methods:
+
+```ruby
+sig { params(value: Object).void }
+def print_if_string(value)
+  if value.is_a?(Typed::Some)
+    payload = value.payload
+    puts payload.upcase if String === payload
+  end
 end
 ```
 
@@ -136,7 +150,7 @@ We ship with a few Minitest assertions that can be used to easily verify Options
 
 require "minitest/option_assertions"
 # Add the same require to `sorbet/tapioca/require.rb`, then regenerate the
-# sorbet-option RBI with `bin/tapioca gem sorbet-option` (or regenerate all gem RBIs).
+# gem RBIs with `bin/tapioca gem --all`.
 
 # *_test.rb
 
