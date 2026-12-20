@@ -13,8 +13,6 @@ If bundler is not being used to manage dependencies, install the gem by executin
 
     $ gem install sorbet-option
 
-> **Unreleased:** the published `0.1.0` has only `Some`, `None`, `some?`, `none?`, `payload` and `payload_or`. The chaining methods, shorthands, equality, freezing, Minitest assertions and `T.anything` narrowing for unknown payloads below are unreleased; to try them, point your Gemfile at this repository, for example `gem "sorbet-option", github: "maxveldink/sorbet-option"`.
-
 ## Usage
 
 ### Getting Started
